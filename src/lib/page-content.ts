@@ -75,9 +75,13 @@ export const TEAMS = [
 
 /* ---------- Live demos (static builds served from /public/demo) ---------- */
 
-export type Demo = { client: string; kind: string; line: string; features: string[]; label: string; href: string };
+export type Demo = {
+  client: string; kind: string; line: string; features: string[]; label: string; href: string;
+  /** Laptop picture beside the text: background gradient classes and three figures from the site. */
+  scene: { bg: string; metrics: [string, string][]; accent?: string };
+};
 
-/** Live demo sites shown on a service page, keyed by Service.slug. Built by scripts/build-jainttc-demo.sh. */
+/** Live demo sites shown on a service page, keyed by Service.slug. Built by scripts/build-<name>-demo.sh. */
 export const SERVICE_DEMOS: Record<string, Demo[]> = {
   website: [
     {
@@ -87,6 +91,16 @@ export const SERVICE_DEMOS: Record<string, Demo[]> = {
       features: ["Project pages", "Plot planner", "Photo gallery", "Video reviews", "Buyer's guide"],
       label: "Visit Construction Jaintt",
       href: "/demo/jainttc/",
+      scene: { bg: "from-[#0f2e22] via-[#1f5135] to-[#c8a35a]", metrics: [["Projects", "6"], ["Pages", "16"], ["Video reviews", "6"]] },
+    },
+    {
+      client: "Le Thia Cares",
+      kind: "Skin, hair, laser & slimming clinics · Tamil Nadu & Kochi",
+      line: "A calm, bright website for a six-clinic care brand: treatments by department, a concern finder, clinic map and WhatsApp booking.",
+      features: ["Treatment pages", "Concern finder", "Clinic map", "Expert profiles", "WhatsApp booking"],
+      label: "Visit Le Thia Cares",
+      href: "/demo/lethiacares/",
+      scene: { bg: "from-[#6d052a] via-[#8e0838] to-[#f0e2e7]", metrics: [["Clinics", "6"], ["Departments", "4"], ["Pages", "13"]], accent: "#8e0838" },
     },
   ],
 };

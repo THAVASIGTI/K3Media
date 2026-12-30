@@ -1,0 +1,28 @@
+2:"$Sreact.fragment"
+3:"/demo/lethiacares/_next/static/chunks/31z5onrmzkbzk.js"
+4:"/demo/lethiacares/_next/static/chunks/3rvjfycvrba-1.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+b:"/demo/lethiacares/_next/static/chunks/0a03fn74i2523.js"
+c:I[22016,["$3","$4","$b"],""]
+d:I[91563,["$3","$4","$b"],"Motion"]
+e:I[97367,["$3","$4"],"OutletBoundary"]
+f:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[97367,["$3","$4"],"$12"]
+14:"MetadataBoundary"
+15:I[97367,["$3","$4"],"$14"]
+16:I[27201,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","section",null,{"className":"wrap phead","children":["$","h1",null,{"children":"Privacy policy"}]}],["$","section",null,{"className":"wrap after prose","children":[["$","h2",null,{"children":"What this website collects"}],["$","p",null,{"children":"The booking and franchise forms do not store your details on this website. They prepare a message in WhatsApp, and we receive it only when you press send there."}],["$","h2",null,{"children":"When you contact us"}],["$","p",null,{"children":"If you message, call or email us, we receive the details you choose to share, such as your name, phone number and concern. WhatsApp handles messages under its own privacy policy."}],["$","h2",null,{"children":"Cookies and other websites"}],["$","p",null,{"children":["This website does not set tracking cookies. Videos load from YouTube only if you accept this and press play, and YouTube’s privacy policy then applies. Our ",["$","$Lc",null,{"href":"/cookie-policy","children":"cookie policy"}]," lists everything stored on your device. Links to Google Maps, Google reviews, Instagram, Facebook and YouTube take you to websites with their own privacy policies."]}],["$","h2",null,{"children":"Your data"}],["$","p",null,{"children":["To see, correct or delete the details we hold about you, write to ",["$","a",null,{"href":"mailto:lethiacares@gmail.com","children":"lethiacares@gmail.com"}],"."]}]]}],["$","$Ld",null,{}]],[["$","script","script-0",{"src":"/demo/lethiacares/_next/static/chunks/0a03fn74i2523.js","async":true}]],["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":null,"s":"$9"}}]]
+1:[["children",{"s":"privacy-policy","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Privacy policy | Le Thia Cares"}],["$","meta","1",{"name":"description","content":"Skin, hair, laser and slimming treatments at six Le Thia Cares clinics in Chennai, Madurai, Salem, Tiruppur and Kochi. Book a free consultation."}],["$","link","2",{"rel":"canonical","href":"https://lethiacares.com/privacy-policy/"}],["$","meta","3",{"property":"og:title","content":"Privacy policy | Le Thia Cares"}],["$","meta","4",{"property":"og:description","content":"Skin, hair, laser and slimming treatments at six Le Thia Cares clinics in Chennai, Madurai, Salem, Tiruppur and Kochi. Book a free consultation."}],["$","meta","5",{"property":"og:site_name","content":"Le Thia Cares"}],["$","meta","6",{"property":"og:locale","content":"en_IN"}],["$","meta","7",{"property":"og:image","content":"https://k3media.in/demo/lethiacares/share.png"}],["$","meta","8",{"property":"og:type","content":"website"}],["$","meta","9",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","10",{"name":"twitter:title","content":"Privacy policy | Le Thia Cares"}],["$","meta","11",{"name":"twitter:description","content":"Skin, hair, laser and slimming treatments at six Le Thia Cares clinics in Chennai, Madurai, Salem, Tiruppur and Kochi. Book a free consultation."}],["$","meta","12",{"name":"twitter:image","content":"https://k3media.in/demo/lethiacares/share.png"}],["$","link","13",{"rel":"icon","href":"/demo/lethiacares/icon.png?icon.247nims8_3-q_.png","sizes":"512x512","type":"image/png"}],["$","$L16","14",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@17","v":null,"s":"$9"}},"u":"$@18","b":"Iw9zyaOwHkSaQiPjxHo58"}
+10:null
+18:true
+9:300
+9:C
+7:"$undefined"
+17:"$undefined"
+11:"$undefined"
