@@ -77,8 +77,8 @@ export const TEAMS = [
 
 export type Demo = {
   client: string; kind: string; line: string; features: string[]; label: string; href: string;
-  /** Laptop picture beside the text: background gradient classes and three figures from the site. */
-  scene: { bg: string; metrics: [string, string][]; accent?: string };
+  /** Laptop picture beside the text: background gradient classes and three figures from the site; art swaps the graph for a picture. */
+  scene: { bg: string; metrics: [string, string][]; accent?: string; art?: "chart" | "clinic" };
 };
 
 /** Live demo sites shown on a service page, keyed by Service.slug. Built by scripts/build-<name>-demo.sh. */
@@ -100,7 +100,7 @@ export const SERVICE_DEMOS: Record<string, Demo[]> = {
       features: ["Treatment pages", "Concern finder", "Clinic map", "Expert profiles", "WhatsApp booking"],
       label: "Visit Le Thia Cares",
       href: "/demo/lethiacares/",
-      scene: { bg: "from-[#6d052a] via-[#8e0838] to-[#f0e2e7]", metrics: [["Clinics", "6"], ["Departments", "4"], ["Pages", "13"]], accent: "#8e0838" },
+      scene: { bg: "from-[#6d052a] via-[#8e0838] to-[#f0e2e7]", metrics: [["Clinics", "6"], ["Departments", "4"], ["Pages", "13"]], accent: "#8e0838", art: "clinic" },
     },
   ],
 };

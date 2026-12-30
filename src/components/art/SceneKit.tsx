@@ -66,8 +66,62 @@ export function OrbitScene({ main, satellites, badge, tone }: { main: Icon; sate
   );
 }
 
+/* ---------- Clinic street: hospital with a beating cross, lights coming on, an ambulance passing ---------- */
+function ClinicArt({ accent }: { accent: string }) {
+  const windows = [48, 62, 124, 138].flatMap((x) => [36, 49].map((y) => [x, y] as const));
+  return (
+    <svg viewBox="0 0 200 84" className="mt-[4%] w-full rounded-lg" aria-hidden>
+      <rect width="200" height="84" fill="#f8eef2" />
+      <circle cx="172" cy="17" r="7" fill="#fbd38d" />
+      {[[20, 14, 9], [132, 9, 12]].map(([x, y, d]) => (
+        <motion.g key={x} animate={{ x: [0, 14, 0] }} transition={loop(d)} fill="#fff">
+          <ellipse cx={x} cy={y} rx="11" ry="4" />
+          <ellipse cx={x + 4} cy={y - 3} rx="6" ry="4" />
+        </motion.g>
+      ))}
+      {/* Building: two wings and a taller entrance block */}
+      <rect x="40" y="29" width="120" height="41" rx="2" fill="#fff" stroke="#e3cfd7" strokeWidth="0.8" />
+      <rect x="38" y="27" width="124" height="4" rx="1.5" fill={accent} />
+      <rect x="78" y="13" width="44" height="57" rx="2" fill="#fff" stroke="#e3cfd7" strokeWidth="0.8" />
+      <rect x="76" y="11" width="48" height="4" rx="1.5" fill={accent} />
+      {windows.map(([x, y], i) => (
+        <motion.rect key={`${x}-${y}`} x={x} y={y} width="9" height="8" rx="1" animate={{ fill: ["#cfe3ee", "#ffe08a", "#cfe3ee"] }} transition={loop(4, i * 0.45)} />
+      ))}
+      {/* Cross with a pulse ring */}
+      <motion.circle cx="100" cy="29" fill="none" stroke={accent} strokeWidth="1" initial={{ r: 8, opacity: 0.6 }} animate={{ r: [8, 15], opacity: [0.6, 0] }} transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }} />
+      <circle cx="100" cy="29" r="8.5" fill={accent} />
+      <motion.path d="M98 24h4v3h3v4h-3v3h-4v-3h-3v-4h3z" fill="#fff" style={{ transformBox: "fill-box", transformOrigin: "center" }} animate={{ scale: [1, 1.18, 1] }} transition={loop(1.8)} />
+      <rect x="82" y="47" width="36" height="3" rx="1" fill={accent} />
+      <rect x="89" y="52" width="10.5" height="18" fill="#cfe3ee" />
+      <rect x="100.5" y="52" width="10.5" height="18" fill="#cfe3ee" />
+      {[22, 178].map((x) => (
+        <g key={x}>
+          <rect x={x - 1} y="58" width="2" height="12" fill="#8a6a55" />
+          <circle cx={x} cy="53" r="8" fill="#7fb89a" />
+        </g>
+      ))}
+      <rect y="70" width="200" height="14" fill="#5b5358" />
+      <path d="M0 77.5H200" stroke="#fff" strokeOpacity="0.55" strokeWidth="0.8" strokeDasharray="8 6" />
+      {/* Ambulance */}
+      <motion.g initial={{ x: -45 }} animate={{ x: [-45, 82, 82, 210] }} transition={{ duration: 8, repeat: Infinity, times: [0, 0.38, 0.6, 1], ease: "easeInOut" }}>
+        <path d="M0 61.5a2 2 0 0 1 2-2h22v18H0zM24 63.5h6l6 7v7H24z" fill="#fff" stroke="#d8c4cc" strokeWidth="0.6" />
+        <path d="M26.5 65.5h2.7l4 5h-6.7z" fill="#a9cfe0" />
+        <rect y="72.5" width="36" height="2" fill={accent} />
+        <path d="M10.5 62h3v2.5H16v3h-2.5V70h-3v-2.5H8v-3h2.5z" fill={accent} />
+        <motion.rect x="17" y="57" width="5" height="2.5" rx="1" animate={{ fill: ["#ef4444", "#3b82f6", "#ef4444"] }} transition={loop(0.9)} />
+        {[8, 28].map((x) => (
+          <g key={x}>
+            <circle cx={x} cy="78" r="3.4" fill="#2a2528" />
+            <circle cx={x} cy="78" r="1.4" fill="#d4d4d8" />
+          </g>
+        ))}
+      </motion.g>
+    </svg>
+  );
+}
+
 /* ---------- Laptop dashboard: metric cards and a chart drawing itself ---------- */
-export function LaptopScene({ title, metrics, accent = "#fbba00" }: { title: string; metrics: [string, string][]; accent?: string }) {
+export function LaptopScene({ title, metrics, accent = "#fbba00", art = "chart" }: { title: string; metrics: [string, string][]; accent?: string; art?: "chart" | "clinic" }) {
   return (
     <>
       <Shadow className="bottom-[8%] left-1/2 h-[6%] w-[66%] -translate-x-1/2" />
@@ -90,20 +144,24 @@ export function LaptopScene({ title, metrics, accent = "#fbba00" }: { title: str
                 </motion.div>
               ))}
             </div>
-            <svg viewBox="0 0 200 60" className="mt-[4%] w-full" aria-hidden>
-              {[12, 26, 40].map((y) => (
-                <line key={y} x1="0" x2="200" y1={y} y2={y} stroke="#e4e4e7" strokeWidth="0.6" />
-              ))}
-              <motion.path
-                d="M0 50 C20 46 30 40 45 42 S70 30 85 32 S110 18 125 22 S155 10 170 12 S190 6 200 4"
-                fill="none"
-                stroke={accent}
-                strokeWidth="2.6"
-                strokeLinecap="round"
-                animate={{ pathLength: [0, 1, 1], opacity: [1, 1, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", times: [0, 0.75, 1] }}
-              />
-            </svg>
+            {art === "clinic" ? (
+              <ClinicArt accent={accent} />
+            ) : (
+              <svg viewBox="0 0 200 60" className="mt-[4%] w-full" aria-hidden>
+                {[12, 26, 40].map((y) => (
+                  <line key={y} x1="0" x2="200" y1={y} y2={y} stroke="#e4e4e7" strokeWidth="0.6" />
+                ))}
+                <motion.path
+                  d="M0 50 C20 46 30 40 45 42 S70 30 85 32 S110 18 125 22 S155 10 170 12 S190 6 200 4"
+                  fill="none"
+                  stroke={accent}
+                  strokeWidth="2.6"
+                  strokeLinecap="round"
+                  animate={{ pathLength: [0, 1, 1], opacity: [1, 1, 0] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", times: [0, 0.75, 1] }}
+                />
+              </svg>
+            )}
           </div>
         </div>
         <div className="mx-auto h-[clamp(6px,1.2vw,12px)] w-[110%] -translate-x-[4.5%] rounded-b-xl bg-gradient-to-b from-zinc-300 to-zinc-500" />

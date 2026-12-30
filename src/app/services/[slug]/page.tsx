@@ -235,7 +235,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
               </div>
               <div className="relative min-h-[280px] md:col-span-6">
                 <SceneFrame bg={d.scene.bg}>
-                  <LaptopScene title={d.client} metrics={d.scene.metrics} accent={d.scene.accent} />
+                  <LaptopScene title={d.client} metrics={d.scene.metrics} accent={d.scene.accent} art={d.scene.art} />
                 </SceneFrame>
               </div>
             </Reveal>
